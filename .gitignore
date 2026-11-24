@@ -1,0 +1,30 @@
+.gradle/
+gradle/wrapper/gradle-wrapper.jar
+.idea/
+.hg/
+.notes/
+build/
+proto/kardia/analyze_ecg
+signal_proc/plots
+signal_proc/results
+filters_test/build
+local.properties
+
+# Python
+__pycache__
+.venv
+
+# Windows
+Thumbs.db
+
+# Keystore files - do not commit
+*.jks
+*.keystore
+
+# Build
+*.apk
+*-unaligned.apk
+*-signed.apk
+
+# Native libraries
+**/libs/*.so

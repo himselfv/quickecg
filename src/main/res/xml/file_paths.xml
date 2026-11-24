@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Exports staged in cache dir before sharing -->
+    <cache-path name="exports" path="exports/" />
+</paths>
