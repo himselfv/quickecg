@@ -1,7 +1,7 @@
 # ECG Cleanup Pipeline — Research Findings
 
 > Pipeline to produce the best possible ECG waveforms from noisy Kardia 6L recordings.
-> Data: 5 sessions from a healthy 38 y.o. male, sampled at 300 Hz.
+> Data: 5 synthetic sessions at 300 Hz.
 
 ---
 

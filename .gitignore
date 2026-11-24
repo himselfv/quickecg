@@ -1,14 +1,18 @@
 .gradle/
-gradle/wrapper/gradle-wrapper.jar
 .idea/
 .hg/
-.notes/
+.kotlin/
 build/
+.notes/
 proto/kardia/analyze_ecg
 signal_proc/plots
 signal_proc/results
 filters_test/build
 local.properties
+
+# Agents
+.claude/
+CLAUDE.local.md
 
 # Python
 __pycache__
@@ -16,6 +20,7 @@ __pycache__
 
 # Windows
 Thumbs.db
+*.cmd
 
 # Keystore files - do not commit
 *.jks

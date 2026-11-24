@@ -50,7 +50,7 @@ ble/                   See ble/CLAUDE.md.
                        Delegates stat computation to BasicStatsProcessor.
 
   KardiaProtocol.kt    Modes, computeKey (unlock), buildTrigger, decode. Pure.
-  KardiaDeviceHandler.kt Kardia device detection and handling.
+  KardiaDevice.kt      Kardia device detection and handling.
   KardiaElectrodeDetector.kt Kardia-specific: floor/ceiling transition detection.
 
 processing/            Pure ECG signal processing: median baseline wander removal, lightweight DWT denoising (sym4-like), band-pass filter, electrode detection, and signal statistics.
@@ -73,11 +73,11 @@ ui/
                        Navigation: ModalDrawer with CaptureScreen / SettingsScreen / RecordsScreen / RecordingViewScreen.
                        Holds selectedRecording (RecordingMeta?) and selectedYearMonth (YearMonth) as mutableStateOf.
                        Creates and owns SettingsRepository; collects settings flow once at top and passes AppSettings value to screens.
+  NavigationDrawer.kt   Menu: Record, Recordings, Settings, Exit.
   DisclaimerDialog.kt  "Not a medical device" text + first-launch dialog (also shown in Settings → About). Keep in sync with README warning and PDF footer.
   viewModel/RecordViewModel.kt   Combines BleManager + Recorder flows into screen state, forwards user actions.
 
 ui/screen
-  NavigationDrawer.kt   Menu: Record, Recordings, Settings, Exit.
   CaptureScreen.kt      Capture UI.
   SettingsScreen.kt     Settings UI with sliders and checkboxes.
   RecordsScreen.kt      Recording list with month filter ([<] [Month YYYY] [>], tap → month picker dialog with data-bearing months highlighted). Long-press → View/Delete dialog (with deletion confirmation).
@@ -89,7 +89,6 @@ ui/components
   EcgWaveformView.kt Scrolling+pinch-zoom canvas with rulers, band-pass filter. Global (shared) vertical scale across all leads via EcgVerticalLayout.
   EcgVerticalLayout.kt Pure, lead-agnostic vertical layout algorithm (mm/mV-based lane stacking, overflow scroll/scale/overlap behaviors). No Compose deps.
   EcgWaveformViewControls.kt Wrapper around the above, wiring filter configuration panel to it.
-  EcgLeadExtrapolator.kt  Computes III, aVR, aVL, aVF from raw I/II channels using standard ECG formulas.
   FilterSettingsUI.kt   Detrending and denoising filter UI configuration blocks.
   GraphSettingsUI.kt   EcgWaveformView display settings blocks.
 

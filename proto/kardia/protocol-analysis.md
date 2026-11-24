@@ -90,7 +90,7 @@ This is the **Kardia-specific ECG data service**.
 |--------|---------------|------|-------|
 | 0x001B | Manufacturer Name String | Read | (not read in capture) |
 | 0x001D | Model Number String | Read | (not read in capture) |
-| 0x001F | Serial Number String | Read | `2025113080962` |
+| 0x001F | Serial Number String | Read | `0000000000000` (redacted; YYYYMMDDnnnnn) |
 | 0x0021 | Hardware Revision String | Read | `19SC03.03` |
 | 0x0023 | Firmware Revision String | Read | `3.0.1` |
 
@@ -109,14 +109,15 @@ This is the **Kardia-specific ECG data service**.
 ## ECG Data Protocol
 
 ### Triggering a Measurement
-The phone writes the unlock string to handle **0x0010**. For 1-lead:
+The phone writes the trigger to handle **0x0010**. For 1-lead:
 ```
-Write Request to 0x0010: "M1 Kfe566a6b91c2f71a"
-Raw: 4d31204b66653536366136623931633266373161
+Write Request to 0x0010: "M1 Kd8a179a137775575"
+Raw: 4d31204b64386131373961313337373735353735
 ```
+(Assuming device name "Kardia6L")
 For 6-lead:
 ```
-Write Request to 0x0010: "M2 Kfe566a6b91c2f71a"
+Write Request to 0x0010: "M2 Kd8a179a137775575"
 ```
 M means mode:
 ```

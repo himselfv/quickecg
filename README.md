@@ -10,6 +10,7 @@ A lightweight BLE ECG reader: connect to supported devices, record 1-lead or 6-l
 * browse and review the recordings
 * export recordings as raw data
 * export recordings as PDF
+* no network access, nothing leaves your phone
 
 
 ## ⚠️ Warning — read this before using the app
@@ -18,11 +19,11 @@ A lightweight BLE ECG reader: connect to supported devices, record 1-lead or 6-l
 
 **An ECG from this app can never give you a reason not to worry.**
 
-The app does not detect and cannot exclude dangerous heart conditions. You should never rely on it in medical decisions.
+The app does not detect and cannot exclude dangerous heart conditions. **Never rely on it in medical decisions**.
 
 - What you see may not be your real heart signal. Denoising, lead derivation and processing bugs can hide real abnormalities or create fake ones, and you can't tell which from the trace.
 - Apart from a few rough estimates (which can also be wrong), the app does not analyse or interpret anything, and a trace that looks normal tells you nothing. Reading an ECG takes training, and even the best consumer ECGs miss many dangerous conditions.
-- **If you have symptoms** (chest pain, shortness of breath, fainting, palpitations), get medical help no matter what this app shows. In an emergency, call emergency services. Don't stop to take a recording.
+- **If you have symptoms** (chest pain, shortness of breath, fainting, palpitations), **get medical help** no matter what this app shows. In an emergency, call emergency services. Don't stop to take a recording.
 - Never start, stop or change a treatment, or put off seeing a doctor, because of this app. If you show a recording to a clinician, tell them where it came from.
 
 **No affiliation.** This project has no connection to any device maker, and they don't endorse it. Kardia and AliveCor are trademarks of their owners and are used here only to say which hardware works with the app. Using unofficial software may break the manufacturer's terms or warranty. For anything health-related, use the official app and follow the manufacturer's instructions.
@@ -38,20 +39,22 @@ You use it at your own risk.
 
 ## How to use
 
-### Make sure your device works
+### Enable bluetooth
 * Start the app
 * Enable Bluetooth. On older devices, enable Location services. Give the app permissions to access Bluetooth.
 * You should see the Capture screen.
 
 If Bluetooth is not enabled or not all permissions are given, instead of the Capture screen you will be seeing "Prerequisites check failed". Touch various buttons on that screen to re-request permissions. Do not continue until you see the Capture screen.
 
+
+### Make sure your device works
 * Make sure Capture screen is open. The app should say "touch the electrodes to start".
 * Touch the electrodes on your device the way the device manufacturer instructs you to.
 * Keep the fingers on the electrodes until the app notices your device.
 
 When the app sees your device, its name will be shown in the top panel. The app will start displaying your ECG signal. Proceed to capturing.
 
-If nothing is happening, try this:
+**If nothing is happening, try this**:
 
 * Take off your fingers completely for a second
 * Restart the app
@@ -62,7 +65,7 @@ If nothing is happening, try this:
 * Maybe it's an unsupported device?
 
 
-### Capturing
+### Capture
 
 * Open "Capture" screen. The app should say "touch the electrodes to start".
 * Select capture mode (1-lead or 6-lead)
@@ -80,7 +83,7 @@ Once the recording is finished or prematurely stopped, the app will open a scree
 It is strongly advised to always type in your name and important circumstances of the capture. It is very easy to confuse whose ECG you're looking at, later.
 
 
-### Reviewing
+### Review
 * Open "History" screen
 * Scroll left and right to select the month you're interested in.
 * Scroll up or down to find the recording you need. Touch it to open.
@@ -88,10 +91,12 @@ It is strongly advised to always type in your name and important circumstances o
 
 ### Import and export
 Open the ECG you want to export. Press the actions button on the top right of the screen. You can:
+
 * Export in PDF
 * Export in ZIP
 
 Files exported in ZIP can be imported on another phone:
+
 * Open "History"
 * Press the "+" button on the top right. Select the ZIP you want to import.
 * Add/change notes.
@@ -107,10 +112,7 @@ Below every ECG graph there's a box to select the lead configuration. For 1-lead
 
 It is advised to keep Capture settings at: 2 leads, no denoising (detrending is fine). This makes it faster.
 
-It is advised to export to PDF with no denoising.
-
-Always remember that any denoising distorts signal.
-
+Always remember that any denoising distorts signal. It is advised to export to PDF with no denoising.
 
 
 ## Building
@@ -160,5 +162,14 @@ Recorder subscribes to `ecgPackets` in `init` (not in `start()`). Electrode dete
 
 
 
-## Authorship
+## Note to developers
+
+This app should never implement any sort of ECG interpretation/diagnoses, should keep stats to minimum.
+
+
+
+## Contributors
+
+Developed with AI assistance.
+
 Contributions by: Qwen3.6, Sonnet4.6, Gemini3.5, Opus5, Sonnet5, Sonnet5.5, Opus5.5, anyone indicated in the commit log.

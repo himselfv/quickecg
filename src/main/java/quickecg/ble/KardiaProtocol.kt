@@ -21,7 +21,7 @@ object BleProtocol {
  * Trigger command: "M{mode} K{key}"
  * where key = "K" + first 16 chars of SHA256("Triangle" + deviceName)
  *
- * See /proto/kardia6l-protocol-analysis.md for details.
+ * See /proto/kardia/protocol-analysis.md for details.
  */
 object KardiaProtocol {
     val KARDIA_SERVICE_UUID = UUID.fromString("AC060001-328C-A28F-9846-5A8AA212661B")
