@@ -160,7 +160,7 @@ BLE ECG devices typically have 2 or 3 electrodes which produce up to two streams
 This naming scheme should be preferred. Some sources call streams of data "leads". To keep compatibility we accept this naming too, keep the ambiguity of the term in mind.
 
 | Mode | Electrodes | Streams | Leads |
-|------------|-----------|--------------|---------|---------|
+| ------------ | ----------- | -------------- | --------- |
 | 1-lead | L, R | A | I |
 | 6-lead | L, R, F | A, B | I, II, III, aVL, aVR, aVF. |
 
