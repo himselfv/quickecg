@@ -7,8 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Least privilege by default; only the release job gets contents: write.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build APKs
+    name: Build debug APK
     runs-on: ubuntu-latest
 
     steps:
@@ -62,8 +63,49 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: quickecg-debug
+          path: build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  release:
+    name: Build signed release APK
+    # Separate job so the signing secrets are only ever exposed here, behind the
+    # "release" environment's branch/tag rules and required-reviewer approval.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: yes | sdkmanager --install "platforms;android-35" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
       - name: Check release signing secrets
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
@@ -73,13 +115,11 @@ jobs:
           fi
 
       - name: Decode release keystore
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/quickecg-release.jks"
 
       - name: Build release APK
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           RELEASE_STORE_FILE: ${{ runner.temp }}/quickecg-release.jks
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
@@ -88,20 +128,11 @@ jobs:
         run: ./gradlew assembleRelease
 
       - name: Verify release signature
-        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$APKSIGNER" verify --print-certs build/outputs/apk/release/*.apk
 
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: quickecg-debug
-          path: build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-
       - name: Upload release APK
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: quickecg-release
@@ -109,7 +140,6 @@ jobs:
           if-no-files-found: error
 
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
