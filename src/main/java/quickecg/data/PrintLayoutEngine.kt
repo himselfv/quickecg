@@ -431,14 +431,32 @@ object PrintLayoutEngine {
 
     private val footerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.DKGRAY
-        textSize = 7f
+        textSize = 6f
     }
 
-    /** Draw the disclaimer footer centred in the bottom margin of the page. */
-    fun drawFooter(canvas: Canvas, printSettings: PrintSettings) {
-        val x = (printSettings.pageWidthPts - footerPaint.measureText(BuildCfg.DISCLAIMER_FOOTER_TEXT)) / 2f
-        val y = printSettings.pageHeightPts - printSettings.marginPts / 2f + footerPaint.textSize / 3f
-        canvas.drawText(BuildCfg.DISCLAIMER_FOOTER_TEXT, x.coerceAtLeast(0f), y, footerPaint)
+    /** Draw the info footer on every page.
+     *  Top line (left-aligned): date | title | scale | detrend/denoise
+     *  Bottom line (centred): disclaimer
+     */
+    fun drawFooter(canvas: Canvas, meta: RecordingMeta, filter: quickecg.processing.FilterSettings, graph: GraphSettings, printSettings: PrintSettings) {
+        val yDisclaimer = printSettings.pageHeightPts - printSettings.marginPts / 2f + footerPaint.textSize / 3f
+        // Disclaimer centred in bottom margin
+        val xDisclaimer = (printSettings.pageWidthPts - footerPaint.measureText(BuildCfg.DISCLAIMER_FOOTER_TEXT)) / 2f
+        canvas.drawText(BuildCfg.DISCLAIMER_FOOTER_TEXT, xDisclaimer.coerceAtLeast(0f), yDisclaimer, footerPaint)
+
+        // Info line above the disclaimer
+        val yInfo = yDisclaimer - footerPaint.textSize - 1f
+        canvas.drawText(buildFooterInfoLine(meta, filter, graph), 0f, yInfo, footerPaint)
+    }
+
+    private fun buildFooterInfoLine(meta: RecordingMeta, filter: quickecg.processing.FilterSettings, graph: GraphSettings): String {
+        val ts = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date(meta.timestamp))
+        val title = if (meta.title.isNotEmpty()) meta.title else "-"
+        val scale = "${graph.mmPerMv} mm/mV  ${graph.mmPerSecond} mm/s"
+        val detrend = if (filter.medianFilterEnabled) "detrend" else "—"
+        val denoise = if (filter.denoiseType != quickecg.processing.DenoiseType.NONE) filter.denoiseType.toString().lowercase() else "—"
+        // "Date | Title | scale | detrend/denoise"
+        return "$ts   $title   $scale   $detrend/$denoise"
     }
 
     /**

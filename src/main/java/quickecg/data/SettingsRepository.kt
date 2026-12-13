@@ -46,7 +46,7 @@ class SettingsRepository(private val context: Context) {
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { prefs ->
         AppSettings(
-            recordingDurationSeconds = prefs[CaptureKeys.RECORDING_DURATION_SECONDS] ?: 30,
+            recordingDurationSeconds = prefs[CaptureKeys.RECORDING_DURATION_SECONDS] ?: 20,
             captureMode = prefs[CaptureKeys.CAPTURE_MODE] ?: "SINGLE_LEAD_300HZ",
             waitForElectrodes = prefs[CaptureKeys.WAIT_FOR_ELECTRODES] ?: true,
             abortOnElectrodeRemoval = prefs[CaptureKeys.ABORT_ON_ELECTRODE_REMOVAL] ?: true,

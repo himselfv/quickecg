@@ -51,6 +51,11 @@ data class FilterSettings(
             dwtConfig = DwtConfig(),
             bandPassConfig = DefaultCapture.bandPassConfig,
         )
-        var DefaultPrint = DefaultReview
+        var DefaultPrint = FilterSettings(
+            medianFilterEnabled = true,
+            denoiseType = DenoiseType.NONE,
+            dwtConfig = null,
+            bandPassConfig = BandPassConfig(),
+        )
     }
 }

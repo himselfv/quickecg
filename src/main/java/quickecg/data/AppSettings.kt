@@ -93,7 +93,7 @@ fun getLeadName(leadIdx: Int, displayMode: SixLeadDisplayMode): String {
  */
 data class AppSettings(
     // ── Capture / recording config ────────────────────────────────────
-    val recordingDurationSeconds: Int = 30,
+    val recordingDurationSeconds: Int = 20,
     val captureMode: String = "DUAL_LEAD_300HZ",
     val waitForElectrodes: Boolean = true,
     val abortOnElectrodeRemoval: Boolean = true,

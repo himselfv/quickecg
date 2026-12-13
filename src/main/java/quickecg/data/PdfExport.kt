@@ -170,7 +170,8 @@ object PdfExport {
 
             // Draw shared print page header
             PrintLayoutEngine.drawHeader(canvas, meta, headerPaint, ps.marginPts, ps.marginPts)
-            PrintLayoutEngine.drawFooter(canvas, ps)
+            // Footer (disclaimer + metadata) on every page
+            PrintLayoutEngine.drawFooter(canvas, meta, printCtx.filterSettings, printCtx.graphSettings, ps)
 
             // Draw each layout page on this print page
             var layoutPageCounter = 0
