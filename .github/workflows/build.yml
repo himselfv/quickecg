@@ -31,11 +31,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # The ubuntu-latest image ships with the Android SDK preinstalled ($ANDROID_HOME).
+      # No setup-android action needed; just make sure the exact packages we compile against exist.
       - name: Install SDK packages
-        run: yes | sdkmanager --install "platforms;android-35" "build-tools;34.0.0"
+        run: yes | sdkmanager --install "platforms;android-35" "build-tools;34.0.0" "platform-tools"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
