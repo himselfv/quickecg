@@ -1,8 +1,26 @@
+import java.io.File
+import java.util.Properties
+
 // Top-level build file
 plugins {
     id("com.android.application") version "8.6.0"
     id("org.jetbrains.kotlin.android") version "2.1.0"
     id("org.jetbrains.kotlin.plugin.compose") version "2.1.0"
+}
+
+// Release signing: keystore.properties locally (gitignored), or env vars on CI.
+val signingProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun signingProp(name: String): String? = System.getenv(name) ?: signingProps.getProperty(name)
+
+val releaseKeystore: File? = signingProp("RELEASE_STORE_FILE")
+    ?.let { rootProject.file(it) }
+    ?.takeIf { it.exists() }
+
+if (releaseKeystore == null) {
+    logger.lifecycle("No release signing key found (keystore.properties / RELEASE_* env vars); release APK will be debug-signed.")
 }
 
 android {
@@ -21,10 +39,23 @@ android {
 
     signingConfigs {
         getByName("debug") {
-            storeFile = file("${rootDir}/.gradle/keystore/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            // Keep the project's stable debug key when it exists; on CI let AGP auto-generate
+            // the default debug keystore (the local one lives in a gitignored directory).
+            val debugKeystore = file("${rootDir}/.gradle/keystore/debug.keystore")
+            if (debugKeystore.exists()) {
+                storeFile = debugKeystore
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = signingProp("RELEASE_STORE_PASSWORD")
+                keyAlias = signingProp("RELEASE_KEY_ALIAS")
+                keyPassword = signingProp("RELEASE_KEY_PASSWORD")
+            }
         }
     }
 
@@ -36,7 +67,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         debug {
             isMinifyEnabled = false

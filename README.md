@@ -117,9 +117,28 @@ Always remember that any denoising distorts signal. It is advised to export to P
 
 ## Building
 
+Debug APK, signed with the debug key:
+
 ```
 ./gradlew assembleDebug
 ```
+
+Release APK (requires a signing key or falls back to debug signing):
+
+```
+./gradlew assembleRelease
+```
+
+Expects signing settings from `keystore.properties` or env vars:
+
+```properties
+RELEASE_STORE_FILE=
+RELEASE_STORE_PASSWORD=
+RELEASE_KEY_ALIAS=
+RELEASE_KEY_PASSWORD=
+```
+
+GitHub Actions builds the debug APK on every push/PR and a signed release APK on every `v*` tag.
 
 
 ## Technical Details

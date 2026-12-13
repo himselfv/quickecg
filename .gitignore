@@ -4,6 +4,7 @@
 .kotlin/
 build/
 .notes/
+.hgignore
 proto/kardia/analyze_ecg
 signal_proc/plots
 signal_proc/results
@@ -25,9 +26,11 @@ Thumbs.db
 # Keystore files - do not commit
 *.jks
 *.keystore
+keystore.properties
 
 # Build
 *.apk
+*.rar
 *-unaligned.apk
 *-signed.apk
 
