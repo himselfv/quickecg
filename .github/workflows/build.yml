@@ -39,6 +39,17 @@ jobs:
           echo "Using $SDKMANAGER"
           yes | "$SDKMANAGER" --install "platforms;android-35" "build-tools;34.0.0" "platform-tools"
 
+      - name: Set up Python (for cross-validation tests)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python reference deps
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r signal_proc/requirements.txt
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 

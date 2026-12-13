@@ -36,10 +36,34 @@ object PythonFixups {
         }
     }
 
+    /** Whether the Python reference environment (interpreter + packages) can be used. */
+    private val pythonHasDeps: Boolean by lazy {
+        runCatching {
+            ProcessBuilder(pythonExe(), "-c", "import numpy, scipy, pywt, matplotlib")
+                .redirectErrorStream(true)
+                .start()
+                .waitFor() == 0
+        }.getOrDefault(false)
+    }
+
+    /**
+     * Skips the calling test when there is no usable Python reference environment,
+     * instead of failing it. Install the deps with:
+     *     pip install -r signal_proc/requirements.txt
+     */
+    public fun assumePythonAvailable() {
+        org.junit.Assume.assumeTrue(
+            "No Python reference environment (${pythonExe()}); " +
+                "install signal_proc/requirements.txt to run cross-validation tests",
+            pythonHasDeps
+        )
+    }
+
     public fun runPythonTestScript(
         scriptName: String,
         vararg args: String
     ): JSONObject {
+        assumePythonAvailable()
         val script = scriptPath(scriptName)
         require(script.exists()) { "Python script not found: ${script.canonicalPath}" }
         val pyExe = pythonExe()

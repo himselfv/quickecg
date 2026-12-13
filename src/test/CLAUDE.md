@@ -5,6 +5,9 @@
 3. Spawns `signal_proc/test_bandpass.py` via `ProcessBuilder` with matching params, capturing the JSON output.
 4. Decodes the JSON and compares element-wise.
 
+### Python environment
+Both harnesses use the project venv if present (`.venv/Scripts/python.exe` on Windows, `.venv/bin/python` elsewhere), otherwise system `python`. Required packages: `pip install -r signal_proc/requirements.txt` (numpy, scipy, matplotlib, PyWavelets). If no usable environment is found, `PythonFixups.assumePythonAvailable()` skips the cross-validation tests instead of failing them (they show as skipped in the report). CI creates the venv and installs the requirements.
+
 ### Two traps worth remembering
 
 **The scipy reference must use `output="sos"`.** Scipy's own ba-form filter is unstable at orders 6 and 8. iirj is a biquad cascade, i.e. the `sos` equivalent, and agrees with `sosfilt`.
